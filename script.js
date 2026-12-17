@@ -1,6 +1,7 @@
 (function () {
   function initApp() {
     const PANADERIA_ITEMS = [
+      // PANADERÍA
       {
         id: "pre-pizza-lalos",
         name: "Pre Pizza Lalos (8 porciones)",
@@ -28,32 +29,74 @@
         img: "img/panaderia3.JPG",
         desc: "Fermentación natural con masa madre, textura suave y sabor artesanal."
       },
+
+      // TORTAS (nuevas imágenes de img/)
       {
-        id: "proximamente-tortas",
-        name: "Tortas",
-        category: "proximamente",
-        categoryLabel: "TORTAS · PRÓXIMAMENTE (FASE 3)",
-        price: null,
-        img: "img/portada.jpg",
-        desc: "Línea de tortas artesanales disponible en la Fase 3 del proyecto."
+        id: "torta-chocolate",
+        name: "Torta de Chocolate",
+        category: "tortas",
+        categoryLabel: "TORTAS",
+        price: 45.0,
+        img: "img/torta de chocolate .png",
+        desc: "Bizcocho húmedo de cacao con cobertura de chocolate ideal para celebraciones."
       },
       {
-        id: "proximamente-pizzas",
-        name: "Pizzas",
-        category: "proximamente",
-        categoryLabel: "PIZZAS · PRÓXIMAMENTE (FASE 3)",
-        price: null,
-        img: "img/panaderia1.JPG",
-        desc: "Pizzas recién horneadas disponibles en la Fase 3 del proyecto."
+        id: "torta-helada",
+        name: "Torta Helada",
+        category: "tortas",
+        categoryLabel: "TORTAS",
+        price: 38.0,
+        img: "img/torta helada.png",
+        desc: "Clásica torta helada refrescante con gelatina y base suave."
       },
       {
-        id: "proximamente-pastas",
-        name: "Pastas",
-        category: "proximamente",
-        categoryLabel: "PASTAS · PRÓXIMAMENTE (FASE 3)",
-        price: null,
-        img: "img/portada.jpg",
-        desc: "Especialidades de pastas disponibles en la Fase 3 del proyecto."
+        id: "torta-moka",
+        name: "Torta Moka",
+        category: "tortas",
+        categoryLabel: "TORTAS",
+        price: 42.0,
+        img: "img/torta moka.png",
+        desc: "Combinación equilibrada de café y crema suave para compartir en familia."
+      },
+
+      // PIZZAS (nuevas imágenes de img/)
+      {
+        id: "pizza-americana",
+        name: "Pizza Americana",
+        category: "pizzas",
+        categoryLabel: "PIZZAS",
+        price: 28.0,
+        img: "img/pizzaamrecana.png",
+        desc: "Masa artesanal con salsa de tomate, queso fundido y jamón."
+      },
+      {
+        id: "pizza-hawaiana",
+        name: "Pizza Hawaiana",
+        category: "pizzas",
+        categoryLabel: "PIZZAS",
+        price: 28.0,
+        img: "img/pizzahawaiana.jpg",
+        desc: "Queso derretido, jamón y piña horneada al punto."
+      },
+
+      // PASTAS (nuevas imágenes de img/)
+      {
+        id: "pasta-fettuccini-alfredo",
+        name: "Fettuccini Alfredo",
+        category: "pastas",
+        categoryLabel: "PASTAS",
+        price: 22.0,
+        img: "img/pasta_fetuccini alfredo.png",
+        desc: "Fettuccini en salsa cremosa al estilo Alfredo recién preparado."
+      },
+      {
+        id: "pasta-fettuccino-bolognesa",
+        name: "Fettuccini Bolognesa",
+        category: "pastas",
+        categoryLabel: "PASTAS",
+        price: 24.0,
+        img: "img/pasta_fetuccino bolognesaa.png",
+        desc: "Pasta con salsa bolognesa casera y condimentos tradicionales."
       }
     ];
 
@@ -278,7 +321,6 @@
 
     function buildCardHTML(item) {
       const isFav = favorites.indexOf(item.id) !== -1;
-      const isSoon = item.category === "proximamente";
       return `
         <article class="product-card">
           <div class="product-img-wrap">
@@ -292,12 +334,8 @@
             <h3 class="product-title">${item.name}</h3>
             <p class="product-desc">${item.desc}</p>
             <div class="product-footer">
-              ${
-                isSoon
-                  ? `<span class="coming-soon-badge">PRÓXIMAMENTE (Fase 3)</span>`
-                  : `<span class="product-price">${formatMoney(item.price)}</span>
-                     <button type="button" class="btn-add-cart" data-add-id="${item.id}">Añadir al carrito</button>`
-              }
+              <span class="product-price">${formatMoney(item.price)}</span>
+              <button type="button" class="btn-add-cart" data-add-id="${item.id}">Añadir al carrito</button>
             </div>
           </div>
         </article>
@@ -309,13 +347,27 @@
       if (!grid) return;
       const q = searchQuery.trim().toLowerCase();
       const list = PANADERIA_ITEMS.filter((item) => {
-        if (panFilter === "todos" && item.category !== "panaderia") return false;
-        if (panFilter === "proximamente" && item.category !== "proximamente") return false;
         if (panFilter === "favoritos" && favorites.indexOf(item.id) === -1) return false;
-        if (q && item.name.toLowerCase().indexOf(q) === -1 && item.desc.toLowerCase().indexOf(q) === -1) return false;
+        if (
+          panFilter !== "todos" &&
+          panFilter !== "favoritos" &&
+          item.category !== panFilter
+        ) {
+          return false;
+        }
+        if (
+          q &&
+          item.name.toLowerCase().indexOf(q) === -1 &&
+          item.desc.toLowerCase().indexOf(q) === -1 &&
+          item.categoryLabel.toLowerCase().indexOf(q) === -1
+        ) {
+          return false;
+        }
         return true;
       });
-      grid.innerHTML = list.length ? list.map(buildCardHTML).join("") : `<p class="empty-catalog-msg">No hay productos con ese filtro.</p>`;
+      grid.innerHTML = list.length
+        ? list.map(buildCardHTML).join("")
+        : `<p class="empty-catalog-msg">No hay productos con ese filtro.</p>`;
     }
 
     function renderCatering() {
@@ -324,13 +376,21 @@
       const q = searchQuery.trim().toLowerCase();
       const list = CATERING_ITEMS.filter((item) => {
         if (catFilter === "favoritos" && favorites.indexOf(item.id) === -1) return false;
-        if (q && item.name.toLowerCase().indexOf(q) === -1 && item.desc.toLowerCase().indexOf(q) === -1) return false;
+        if (
+          q &&
+          item.name.toLowerCase().indexOf(q) === -1 &&
+          item.desc.toLowerCase().indexOf(q) === -1
+        ) {
+          return false;
+        }
         return true;
       });
-      grid.innerHTML = list.length ? list.map(buildCardHTML).join("") : `<p class="empty-catalog-msg">No hay servicios con ese filtro.</p>`;
+      grid.innerHTML = list.length
+        ? list.map(buildCardHTML).join("")
+        : `<p class="empty-catalog-msg">No hay servicios con ese filtro.</p>`;
     }
 
-    function switchView(viewName, upcoming) {
+    function switchView(viewName, presetCategory) {
       const valid = ["inicio", "panaderia", "catering", "nosotros", "ubicacion", "admin"];
       currentView = valid.indexOf(viewName) !== -1 ? viewName : "inicio";
 
@@ -342,8 +402,8 @@
       });
 
       if (currentView === "panaderia") {
-        if (upcoming) {
-          panFilter = "proximamente";
+        if (presetCategory) {
+          panFilter = presetCategory;
           syncChips();
         }
         renderPanaderia();
@@ -357,11 +417,19 @@
     }
 
     document.addEventListener("click", (e) => {
+      const dropdown = document.getElementById("categories-dropdown");
+      const menu = document.getElementById("categories-menu");
+      if (dropdown && menu && !dropdown.contains(e.target)) {
+        menu.classList.remove("open");
+        document.getElementById("categories-toggle")?.setAttribute("aria-expanded", "false");
+      }
+
       const navTarget = e.target.closest("[data-view-target]");
       if (navTarget) {
         e.preventDefault();
-        switchView(navTarget.dataset.viewTarget, navTarget.dataset.upcoming === "1");
-        document.getElementById("categories-menu")?.classList.remove("open");
+        switchView(navTarget.dataset.viewTarget, navTarget.dataset.catPreset || null);
+        menu?.classList.remove("open");
+        document.getElementById("categories-toggle")?.setAttribute("aria-expanded", "false");
         return;
       }
 
@@ -392,7 +460,9 @@
 
     document.getElementById("categories-toggle")?.addEventListener("click", (e) => {
       e.stopPropagation();
-      document.getElementById("categories-menu")?.classList.toggle("open");
+      const menu = document.getElementById("categories-menu");
+      const isOpen = menu?.classList.toggle("open");
+      e.currentTarget.setAttribute("aria-expanded", String(Boolean(isOpen)));
     });
 
     document.getElementById("panaderia-chips")?.addEventListener("click", (e) => {
@@ -419,7 +489,7 @@
       } else {
         panFilter = "favoritos";
         syncChips();
-        switchView("panaderia", false);
+        switchView("panaderia", "favoritos");
       }
     });
 
@@ -445,7 +515,8 @@
       if (currentQty > 1 && pendingQtyItem) {
         currentQty--;
         document.getElementById("qty-value").textContent = String(currentQty);
-        document.getElementById("qty-subtotal-preview").textContent = "Subtotal: " + formatMoney(pendingQtyItem.price * currentQty);
+        document.getElementById("qty-subtotal-preview").textContent =
+          "Subtotal: " + formatMoney(pendingQtyItem.price * currentQty);
       }
     });
 
@@ -453,7 +524,8 @@
       if (pendingQtyItem) {
         currentQty++;
         document.getElementById("qty-value").textContent = String(currentQty);
-        document.getElementById("qty-subtotal-preview").textContent = "Subtotal: " + formatMoney(pendingQtyItem.price * currentQty);
+        document.getElementById("qty-subtotal-preview").textContent =
+          "Subtotal: " + formatMoney(pendingQtyItem.price * currentQty);
       }
     });
 
@@ -463,7 +535,14 @@
       if (!pendingQtyItem) return;
       const found = cart.find((c) => c.id === pendingQtyItem.id);
       if (found) found.qty += currentQty;
-      else cart.push({ id: pendingQtyItem.id, name: pendingQtyItem.name, price: pendingQtyItem.price, img: pendingQtyItem.img, qty: currentQty });
+      else
+        cart.push({
+          id: pendingQtyItem.id,
+          name: pendingQtyItem.name,
+          price: pendingQtyItem.price,
+          img: pendingQtyItem.img,
+          qty: currentQty
+        });
       writeJSON(KEYS.cart, cart);
       updateCartUI();
       showToast("Añadido: " + currentQty + " × " + pendingQtyItem.name);
@@ -485,7 +564,7 @@
 
       const listEl = document.getElementById("cart-items-list");
       if (!cart.length) {
-        listEl.innerHTML = `<p class="empty-cart-msg">Tu carrito está vacío. Añade un producto de Panadería o Catering.</p>`;
+        listEl.innerHTML = `<p class="empty-cart-msg">Tu carrito está vacío. Añade un producto de la carta o Catering.</p>`;
         return;
       }
 
@@ -542,7 +621,7 @@
       }
     });
 
-    // ===== PASARELA DE PAGO SIMULADA (4 PASOS) =====
+    // ===== PASARELA DE PAGO (4 PASOS) =====
     function getDeliveryCost() {
       const mode = document.querySelector('input[name="delivery-type"]:checked').value;
       if (mode === "recojo") return 0;
@@ -568,14 +647,25 @@
           o.classList.toggle("active", o.querySelector("input").value === method);
         });
         const box = document.getElementById("payment-detail-box");
-        if (method === "Yape" || method === "Plin") {
-          box.innerHTML = `<strong>Pago simulado con ${method}</strong><div class="qr-fake"></div><p style="text-align:center;">QR de demostración (sin cobro real).</p>`;
+        const totalEst = formatMoney(getSubtotal() + getDeliveryCost());
+
+        if (method === "Mercado Pago") {
+          box.innerHTML = `
+            <strong>Pago con Mercado Pago</strong>
+            <p style="margin-top:6px;">Monto total a pagar: <strong>${totalEst}</strong>.</p>
+            <p style="margin-top:4px;">Al confirmar, se registrará tu orden y se abrirá el enlace oficial de Mercado Pago para ingresar el monto total.</p>
+            <a href="${LINK_MERCADO_PAGO}" target="_blank" rel="noopener noreferrer" class="mp-direct-link">
+              Abrir link de Mercado Pago (${LINK_MERCADO_PAGO}) →
+            </a>
+          `;
+        } else if (method === "Yape" || method === "Plin") {
+          box.innerHTML = `<strong>Pago con ${method}</strong><div class="qr-fake"></div><p style="text-align:center;">Escanea o consulta al WhatsApp para confirmar tu abono de ${totalEst}.</p>`;
         } else if (method === "Tarjeta") {
-          box.innerHTML = `<strong>Tarjeta simulada</strong><div class="form-group" style="margin-top:8px;margin-bottom:0;"><input type="text" placeholder="4532 •••• •••• 0000" /></div>`;
+          box.innerHTML = `<strong>Tarjeta</strong><div class="form-group" style="margin-top:8px;margin-bottom:0;"><input type="text" placeholder="4532 •••• •••• 0000" /></div>`;
         } else if (method === "Efectivo") {
-          box.innerHTML = `<strong>Efectivo (Simulado)</strong><p style="margin-top:6px;">Se registra como pago en efectivo al recoger/recibir.</p>`;
+          box.innerHTML = `<strong>Efectivo</strong><p style="margin-top:6px;">Se registra como pago en efectivo al recoger en tienda o recibir tu delivery (${totalEst}).</p>`;
         } else {
-          box.innerHTML = `<strong>Transferencia (Simulada)</strong><p style="margin-top:6px;">CCI de prueba: 002-000-000000000000-00.</p>`;
+          box.innerHTML = `<strong>Transferencia bancaria</strong><p style="margin-top:6px;">Total a transferir: <strong>${totalEst}</strong>. Coordina tu comprobante con el local.</p>`;
         }
       }
 
@@ -594,9 +684,10 @@
         document.getElementById("order-summary-box").innerHTML = `
           <p><strong>Cliente:</strong> ${cname} (${cphone})</p>
           <p><strong>Correo:</strong> ${cemail}</p>
-          <p><strong>Entrega:</strong> ${dtype === "recojo" ? "Recojo en tienda" : "Delivery — " + addr}</p>
-          <p><strong>Pago:</strong> ${pm} (Simulado)</p>
-          <p><strong>Total:</strong> ${formatMoney(sub + ship)}</p>
+          <p><strong>Entrega:</strong> ${dtype === "recojo" ? "Recojo en tienda (S/ 0.00)" : "Delivery — " + addr}</p>
+          <p><strong>Subtotal:</strong> ${formatMoney(sub)} · <strong>Envío:</strong> ${formatMoney(ship)}</p>
+          <p><strong>Método de pago:</strong> ${pm}</p>
+          <p><strong>Total a pagar:</strong> ${formatMoney(sub + ship)}</p>
         `;
       }
     }
@@ -630,7 +721,8 @@
 
     document.querySelectorAll('input[name="delivery-type"]').forEach((r) => {
       r.addEventListener("change", () => {
-        document.getElementById("delivery-address-group").style.display = r.value === "delivery" ? "block" : "none";
+        document.getElementById("delivery-address-group").style.display =
+          r.value === "delivery" ? "block" : "none";
       });
     });
 
@@ -639,7 +731,7 @@
       const t = document.querySelector('input[name="delivery-type"]:checked').value;
       const a = document.getElementById("delivery-address").value.trim();
       if (t === "delivery" && a.length < 5) {
-        document.getElementById("address-error").textContent = "Ingresa la dirección de entrega.";
+        document.getElementById("address-error").textContent = "Ingresa la dirección de entrega en Huancayo.";
         return;
       }
       document.getElementById("address-error").textContent = "";
@@ -652,7 +744,7 @@
     document.getElementById("back-to-3")?.addEventListener("click", () => goToStep(3));
 
     document.getElementById("btn-pagar-simulado")?.addEventListener("click", () => {
-      const code = "LALOS-SIM-" + Math.floor(100000 + Math.random() * 900000);
+      const code = "LALOS-" + Math.floor(100000 + Math.random() * 900000);
       const cname = document.getElementById("customer-name").value.trim();
       const cphone = document.getElementById("customer-phone").value.trim();
       const cemail = document.getElementById("customer-email").value.trim();
@@ -660,33 +752,64 @@
       const addr = document.getElementById("delivery-address").value.trim();
       const pm = document.querySelector('input[name="pay-method"]:checked').value;
       const totalPaid = getSubtotal() + getDeliveryCost();
+      const esMercadoPago = pm === "Mercado Pago";
 
-      // Guardar orden como EXITOSO para que el Admin la vea
       orders.unshift({
         code,
         date: new Date().toLocaleString("es-PE"),
         customerName: cname,
         customerPhone: cphone,
         customerEmail: cemail,
-        deliveryLabel: dtype === "recojo" ? "Recojo en tienda" : "Delivery — " + addr,
+        deliveryLabel: dtype === "recojo" ? "Recojo en tienda (S/ 0.00)" : "Delivery — " + addr,
         payMethod: pm,
         total: totalPaid,
-        status: "EXITOSO"
+        status: esMercadoPago ? "PENDIENTE_MP" : "EXITOSO"
       });
       writeJSON(KEYS.orders, orders);
 
       document.getElementById("order-result-box").style.display = "block";
-      document.getElementById("order-result-box").innerHTML = `
-        <strong>¡Pago exitoso (Simulado)!</strong><br />
-        Código de orden: <strong>${code}</strong><br />
-        <span>El administrador ya puede verificar tu pago exitoso en el panel Admin.</span>
-      `;
+      document.getElementById("order-result-box").innerHTML = esMercadoPago
+        ? `
+          <strong>¡Pedido registrado para Mercado Pago!</strong><br />
+          Código de orden: <strong>${code}</strong> · Total a ingresar: <strong>${formatMoney(totalPaid)}</strong><br />
+          <a href="${LINK_MERCADO_PAGO}" target="_blank" rel="noopener noreferrer" class="mp-direct-link">
+            Ir a Mercado Pago ahora →
+          </a>
+        `
+        : `
+          <strong>¡Pedido confirmado!</strong><br />
+          Código de orden: <strong>${code}</strong><br />
+          <span>El pedido quedó registrado en el panel Admin.</span>
+        `;
       document.getElementById("step-4-actions").style.display = "none";
+
+      if (esMercadoPago) {
+        abrirMercadoPagoConMonto(totalPaid);
+      }
 
       cart = [];
       writeJSON(KEYS.cart, cart);
       updateCartUI();
-      showToast("Pago exitoso registrado: " + code);
+      showToast("Pedido registrado: " + code);
+    });
+
+    // Cerrar modales o drawer al hacer clic fuera o presionar Escape
+    ["auth-modal-backdrop", "qty-modal-backdrop", "checkout-modal-backdrop", "cart-drawer-backdrop"].forEach(
+      (id) => {
+        const el = document.getElementById(id);
+        el?.addEventListener("click", (e) => {
+          if (e.target === el) el.classList.remove("open");
+        });
+      }
+    );
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open, .cart-drawer-backdrop.open").forEach((m) =>
+          m.classList.remove("open")
+        );
+        document.getElementById("categories-menu")?.classList.remove("open");
+      }
     });
 
     // ===== PANEL DE ADMINISTRADOR =====
@@ -707,13 +830,13 @@
       dashboard.style.display = "block";
       if (logoutBtn) logoutBtn.style.display = "inline-block";
 
-      const successful = orders.filter((o) => o.status === "EXITOSO");
+      const successful = orders.filter((o) => o.status === "EXITOSO" || o.status === "PENDIENTE_MP");
       const totalCollected = successful.reduce((sum, o) => sum + Number(o.total || 0), 0);
 
       document.getElementById("admin-stats-grid").innerHTML = `
-        <div class="stat-card"><span>Pagos Exitosos</span><strong>${successful.length}</strong></div>
+        <div class="stat-card"><span>Pedidos Registrados</span><strong>${orders.length}</strong></div>
         <div class="stat-card"><span>Clientes Registrados</span><strong>${clients.length}</strong></div>
-        <div class="stat-card"><span>Monto Simulado Cobrado</span><strong>${formatMoney(totalCollected)}</strong></div>
+        <div class="stat-card"><span>Monto Acumulado</span><strong>${formatMoney(totalCollected)}</strong></div>
       `;
 
       const q = (document.getElementById("admin-search-orders")?.value || "").trim().toLowerCase();
@@ -738,19 +861,23 @@
       }
 
       tbody.innerHTML = filtered
-        .map(
-          (o) => `
-          <tr>
-            <td><strong>${o.code}</strong></td>
-            <td>${o.date}</td>
-            <td>${o.customerName}<br/><small style="color:var(--muted);">${o.customerEmail} · ${o.customerPhone}</small></td>
-            <td>${o.deliveryLabel}</td>
-            <td>${o.payMethod}</td>
-            <td><strong>${formatMoney(o.total)}</strong></td>
-            <td><span class="status-badge-ok">✓ Pago Exitoso</span></td>
-          </tr>
-        `
-        )
+        .map((o) => {
+          const badgeHTML =
+            o.status === "PENDIENTE_MP"
+              ? `<span class="status-badge-mp">↗ Mercado Pago</span>`
+              : `<span class="status-badge-ok">✓ Pago Exitoso</span>`;
+          return `
+            <tr>
+              <td><strong>${o.code}</strong></td>
+              <td>${o.date}</td>
+              <td>${o.customerName}<br/><small style="color:var(--muted);">${o.customerEmail} · ${o.customerPhone}</small></td>
+              <td>${o.deliveryLabel}</td>
+              <td>${o.payMethod}</td>
+              <td><strong>${formatMoney(o.total)}</strong></td>
+              <td>${badgeHTML}</td>
+            </tr>
+          `;
+        })
         .join("");
     }
 
@@ -780,7 +907,7 @@
     document.getElementById("search-form")?.addEventListener("submit", (e) => {
       e.preventDefault();
       searchQuery = document.getElementById("search-input").value;
-      switchView(document.getElementById("search-category").value, false);
+      switchView(document.getElementById("search-category").value, null);
     });
 
     document.getElementById("search-input")?.addEventListener("input", (e) => {
@@ -812,3 +939,14 @@
     initApp();
   }
 })();
+
+// ==================================================
+// INTEGRACIÓN DE PAGO - MERCADO PAGO
+// ==================================================
+const LINK_MERCADO_PAGO = "https://link.mercadopago.com.pe/lalospanaderia";
+
+function abrirMercadoPagoConMonto(totalMonto) {
+  const montoFormateado = Number(totalMonto || 0).toFixed(2);
+  window.open(LINK_MERCADO_PAGO, "_blank", "noopener,noreferrer");
+  return montoFormateado;
+}

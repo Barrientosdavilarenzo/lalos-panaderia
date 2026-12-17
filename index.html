@@ -52,17 +52,17 @@
             <span class="arrow" id="categories-arrow">⌄</span>
           </button>
           <ul class="categories-menu" id="categories-menu">
-            <li><a href="#panaderia" data-view-target="panaderia">🍞 PANADERÍA (3 productos)</a></li>
+            <li><a href="#panaderia" data-view-target="panaderia" data-cat-preset="panaderia">🍞 PANADERÍA (3 productos)</a></li>
+            <li><a href="#panaderia" data-view-target="panaderia" data-cat-preset="tortas">🎂 TORTAS (3 opciones)</a></li>
+            <li><a href="#panaderia" data-view-target="panaderia" data-cat-preset="pizzas">🍕 PIZZAS (2 opciones)</a></li>
+            <li><a href="#panaderia" data-view-target="panaderia" data-cat-preset="pastas">🍝 PASTAS (2 opciones)</a></li>
             <li><a href="#catering" data-view-target="catering">🥂 CATERING (4 servicios)</a></li>
-            <li><a href="#panaderia" data-view-target="panaderia" data-upcoming="1">🎂 TORTAS (Próximamente)</a></li>
-            <li><a href="#panaderia" data-view-target="panaderia" data-upcoming="1">🍕 PIZZAS (Próximamente)</a></li>
-            <li><a href="#panaderia" data-view-target="panaderia" data-upcoming="1">🍝 PASTAS (Próximamente)</a></li>
           </ul>
         </div>
 
         <ul class="nav-links" id="main-nav-links">
           <li><a href="#inicio" class="nav-tab active" data-view-target="inicio">INICIO</a></li>
-          <li><a href="#panaderia" class="nav-tab" data-view-target="panaderia">PANADERÍA</a></li>
+          <li><a href="#panaderia" class="nav-tab" data-view-target="panaderia">PANADERÍA Y CARTA</a></li>
           <li><a href="#catering" class="nav-tab" data-view-target="catering">CATERING</a></li>
           <li><a href="#nosotros" class="nav-tab" data-view-target="nosotros">NOSOTROS</a></li>
           <li><a href="#ubicacion" class="nav-tab" data-view-target="ubicacion">UBICACIÓN</a></li>
@@ -81,11 +81,11 @@
             <span class="hero-pill">LALOS PANADERÍA · AV. GIRÁLDEZ 363, HUANCAYO</span>
             <h1>PAN RECIÉN HORNEADO Y CATERING PARA COMPARTIR FELICIDAD</h1>
             <p>
-              Crea tu cuenta de cliente, elige la ventana de <strong>Panadería</strong> o <strong>Catering</strong>,
-              añade productos al carrito y realiza tu compra simulada.
+              Explora nuestra panadería, tortas, pizzas, pastas y servicios de <strong>Catering</strong>.
+              Delivery en Huancayo (S/ 5.00 · gratis desde S/ 50.00) o recojo en tienda (S/ 0.00).
             </p>
             <div class="hero-buttons">
-              <button type="button" class="btn btn-yellow" data-view-target="panaderia">Ir a Panadería →</button>
+              <button type="button" class="btn btn-yellow" data-view-target="panaderia">Ver Carta y Panadería →</button>
               <button type="button" class="btn btn-white" data-view-target="catering">Ir a Catering →</button>
               <button type="button" class="btn btn-secondary" id="hero-register-btn">Crear Cuenta Cliente</button>
             </div>
@@ -102,12 +102,12 @@
 
         <div class="window-cards-grid">
           <article class="window-entry-card">
-            <img src="img/panaderia2.jpg" alt="Ventana Panadería Lalos" />
+            <img src="img/panaderia2.jpg" alt="Ventana Panadería y Carta Lalos" />
             <div class="window-entry-body">
-              <span class="product-cat-label">3 PRODUCTOS DISPONIBLES</span>
-              <h3>Ventana de Panadería</h3>
-              <p>Pre Pizza Lalos (8 porciones), Pan de molde Multi Grano y Pan de molde Masa Madre.</p>
-              <button type="button" class="btn btn-yellow" data-view-target="panaderia">Abrir Panadería →</button>
+              <span class="product-cat-label">PANADERÍA · TORTAS · PIZZAS · PASTAS</span>
+              <h3>Ventana de Panadería y Carta</h3>
+              <p>Panes artesanales, tortas (Chocolate, Helada, Moka), pizzas y pastas listas para disfrutar.</p>
+              <button type="button" class="btn btn-yellow" data-view-target="panaderia">Abrir Carta →</button>
             </div>
           </article>
 
@@ -124,7 +124,7 @@
       </div>
     </section>
 
-    <!-- ==================== VENTANA 2: PANADERÍA ==================== -->
+    <!-- ==================== VENTANA 2: PANADERÍA Y CARTA ==================== -->
     <section id="view-panaderia" class="page-view">
       <div class="container section-inner">
         <div class="window-topbar">
@@ -133,15 +133,18 @@
         </div>
 
         <div class="section-header">
-          <span class="section-kicker">Línea de horno · Panadería Lalos</span>
-          <h2>Ventana de Panadería</h2>
-          <p>Selecciona tus panes favoritos, elige la cantidad y añádelos al carrito de compras.</p>
+          <span class="section-kicker">Línea de horno y cocina · Lalos Panadería</span>
+          <h2>Ventana de Panadería y Especialidades</h2>
+          <p>Filtra por categoría, elige la cantidad y añádelos al carrito de compras.</p>
         </div>
 
         <div class="filter-chips" id="panaderia-chips">
-          <button type="button" class="chip active" data-pan-filter="todos">Todos en Panadería (3)</button>
+          <button type="button" class="chip active" data-pan-filter="todos">Todos (10)</button>
+          <button type="button" class="chip" data-pan-filter="panaderia">Panadería (3)</button>
+          <button type="button" class="chip" data-pan-filter="tortas">Tortas (3)</button>
+          <button type="button" class="chip" data-pan-filter="pizzas">Pizzas (2)</button>
+          <button type="button" class="chip" data-pan-filter="pastas">Pastas (2)</button>
           <button type="button" class="chip" data-pan-filter="favoritos">Solo Favoritos ❤️</button>
-          <button type="button" class="chip" data-pan-filter="proximamente">Próximamente (Fase 3)</button>
         </div>
 
         <div class="catalog-grid" id="panaderia-grid"></div>
@@ -193,8 +196,8 @@
           <article class="card">
             <h3>Quiénes somos</h3>
             <p>
-              <strong>Lalos Panadería</strong> elabora panes frescos, bases de pizza, panes especiales de masa madre y
-              servicios de catering para eventos corporativos y familiares.
+              <strong>Lalos Panadería</strong> elabora panes frescos, tortas, pizzas, pastas y
+              servicios de catering para eventos corporativos y familiares en Huancayo.
             </p>
             <img src="img/portada.jpg" alt="Familia Panadera en Lalos Panadería" class="about-photo" />
           </article>
@@ -231,6 +234,7 @@
             <h3>Dirección del local</h3>
             <p><strong>Dirección:</strong> Avenida Giráldez 363, Huancayo</p>
             <p><strong>Referencia:</strong> Cerca al grifo en Giráldez</p>
+            <p><strong>Entrega:</strong> Delivery local S/ 5.00 (gratis desde S/ 50.00) · Recojo en tienda S/ 0.00</p>
           </article>
 
           <article class="card">
@@ -257,9 +261,9 @@
         </div>
 
         <div class="section-header">
-          <span class="section-kicker">Control de pedidos y pagos simulados</span>
+          <span class="section-kicker">Control de pedidos y pagos</span>
           <h2>Panel de Administración — Lalos Panadería</h2>
-          <p>Verifica los clientes registrados, sus pedidos y si su pago ha sido exitoso.</p>
+          <p>Verifica los clientes registrados, sus pedidos y el estado de pago.</p>
         </div>
 
         <!-- Formulario Login Admin -->
@@ -291,6 +295,7 @@
             <select id="admin-status-filter">
               <option value="todos">Todos los estados</option>
               <option value="EXITOSO">Pago Exitoso</option>
+              <option value="PENDIENTE_MP">Pendiente en Mercado Pago</option>
             </select>
           </div>
 
@@ -319,10 +324,10 @@
     <div class="container footer-content">
       <div>
         <h3>Lalos Panadería · Comparte Felicidad</h3>
-        <p>Av. Giráldez 363, Huancayo · Proyecto de Comercio Electrónico (Simulación demostrativa).</p>
+        <p>Av. Giráldez 363, Huancayo · Delivery S/ 5.00 · Recojo en tienda S/ 0.00</p>
       </div>
       <div class="footer-meta">
-        <p>Los pagos y códigos de orden mostrados son simulados.</p>
+        <p>Pagos directos vía Mercado Pago y canales registrados de Lalos Panadería.</p>
       </div>
     </div>
   </footer>
@@ -421,7 +426,7 @@
       </div>
 
       <div class="drawer-items" id="cart-items-list">
-        <p class="empty-cart-msg">Tu carrito está vacío. Añade un producto de Panadería o Catering.</p>
+        <p class="empty-cart-msg">Tu carrito está vacío. Añade un producto de la carta o Catering.</p>
       </div>
 
       <div class="drawer-footer">
@@ -430,18 +435,18 @@
           <strong id="drawer-subtotal">S/ 0.00</strong>
         </div>
         <button type="button" class="btn-terracotta-full" id="open-checkout-btn" disabled>
-          CONTINUAR A PAGO SIMULADO
+          CONTINUAR A PAGO
         </button>
       </div>
     </div>
   </aside>
 
-  <!-- Modal de Pasarela de Pago Simulada (4 Pasos) -->
+  <!-- Modal de Pasarela de Pago (4 Pasos) -->
   <div class="modal-backdrop" id="checkout-modal-backdrop" aria-hidden="true">
     <div class="modal-box checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
       <button type="button" class="modal-close" id="checkout-close" aria-label="Cerrar pasarela">✕</button>
-      <div class="sim-banner">SIMULACIÓN EDUCATIVA · NINGÚN CARGO ES REAL</div>
-      <h3 id="checkout-title">Pasarela de Pago Simulada</h3>
+      <div class="sim-banner">LALOS PANADERÍA · CONFIRMACIÓN DE PEDIDO Y MERCADO PAGO</div>
+      <h3 id="checkout-title">Finalizar Pedido</h3>
 
       <div class="steps-indicator" id="steps-indicator">
         <span class="step-pill active" data-step="1">1. Datos</span>
@@ -480,13 +485,13 @@
           <input type="radio" name="delivery-type" value="recojo" checked />
           <div>
             <strong>Recojo en tienda (Av. Giráldez 363, Huancayo)</strong>
-            <span>Costo: Gratis (S/ 0.00)</span>
+            <span>Costo: S/ 0.00</span>
           </div>
         </label>
         <label class="radio-card">
           <input type="radio" name="delivery-type" value="delivery" />
           <div>
-            <strong>Delivery local (Simulado)</strong>
+            <strong>Delivery local en Huancayo</strong>
             <span id="delivery-cost-label">S/ 5.00 (Gratis desde S/ 50.00)</span>
           </div>
         </label>
@@ -503,9 +508,10 @@
 
       <!-- Paso 3: Pago -->
       <div class="checkout-step" id="step-3">
-        <h4>Paso 3: Método de pago simulado</h4>
+        <h4>Paso 3: Método de pago</h4>
         <div class="payment-methods-list" id="payment-methods-list">
-          <label class="pm-option active"><input type="radio" name="pay-method" value="Yape" checked /><span>Yape</span></label>
+          <label class="pm-option active"><input type="radio" name="pay-method" value="Mercado Pago" checked /><span>Mercado Pago</span></label>
+          <label class="pm-option"><input type="radio" name="pay-method" value="Yape" /><span>Yape</span></label>
           <label class="pm-option"><input type="radio" name="pay-method" value="Plin" /><span>Plin</span></label>
           <label class="pm-option"><input type="radio" name="pay-method" value="Tarjeta" /><span>Tarjeta</span></label>
           <label class="pm-option"><input type="radio" name="pay-method" value="Efectivo" /><span>Efectivo</span></label>
@@ -522,12 +528,12 @@
 
       <!-- Paso 4: Confirmación -->
       <div class="checkout-step" id="step-4">
-        <h4>Paso 4: Resumen y confirmación simulada</h4>
+        <h4>Paso 4: Resumen y confirmación</h4>
         <div class="order-summary-box" id="order-summary-box"></div>
         <div id="order-result-box" class="order-result-box" style="display: none;"></div>
         <div class="step-actions" id="step-4-actions">
           <button type="button" class="btn btn-secondary" id="back-to-3">← Atrás</button>
-          <button type="button" class="btn-terracotta-pay" id="btn-pagar-simulado">PAGAR</button>
+          <button type="button" class="btn-terracotta-pay" id="btn-pagar-simulado">CONFIRMAR Y PAGAR</button>
         </div>
       </div>
     </div>

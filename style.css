@@ -37,6 +37,14 @@ main {
   flex: 1;
 }
 
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
 .container {
   width: min(1180px, 92%);
   margin: 0 auto;
@@ -394,6 +402,10 @@ main {
   color: #261b14;
 }
 
+.btn-yellow:hover {
+  background-color: var(--mustard-hover);
+}
+
 .btn-white {
   background-color: #ffffff;
   color: var(--terracotta-dark);
@@ -508,6 +520,11 @@ main {
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
+  transition: transform 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
 }
 
 .product-img-wrap {
@@ -590,15 +607,8 @@ main {
   cursor: pointer;
 }
 
-.coming-soon-badge {
-  display: inline-block;
-  background: #f5e6cf;
-  color: #7c4a12;
-  border: 1px solid #e6c793;
-  font-size: 0.75rem;
-  font-weight: 800;
-  padding: 6px 12px;
-  border-radius: 999px;
+.btn-add-cart:hover {
+  background: var(--terracotta-dark);
 }
 
 .empty-catalog-msg {
@@ -756,6 +766,17 @@ main {
   border-radius: 999px;
 }
 
+.status-badge-mp {
+  display: inline-block;
+  background: #e6f4ff;
+  color: #0958d9;
+  border: 1px solid #91caff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
 /* ===== MODALES Y DRAWER ===== */
 .modal-backdrop,
 .cart-drawer-backdrop {
@@ -888,6 +909,11 @@ main {
   font-size: 0.9rem;
   font-weight: 800;
   cursor: pointer;
+}
+
+.btn-terracotta-full:hover,
+.btn-terracotta-pay:hover {
+  background: var(--terracotta-dark);
 }
 
 .btn-terracotta-full:disabled {
@@ -1119,6 +1145,10 @@ main {
   background: #faf6f0;
 }
 
+.pm-option input[type="radio"] {
+  accent-color: var(--terracotta);
+}
+
 .pm-option.active {
   background: var(--terracotta);
   color: #ffffff;
@@ -1133,6 +1163,14 @@ main {
   padding: 14px;
   margin-bottom: 14px;
   font-size: 0.88rem;
+}
+
+.mp-direct-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--terracotta-dark);
+  font-weight: 800;
+  text-decoration: underline;
 }
 
 .qr-fake {
@@ -1208,6 +1246,10 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+
+.whatsapp-float:hover {
+  background-color: var(--wa-green-hover);
 }
 
 /* Footer */
